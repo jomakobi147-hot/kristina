@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth" data-grade="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppPulse — Top Trending Apps &amp; Games of 2026</title>
+  <meta name="description" content="Discover top trending free mobile games, entertainment, and social apps available in your region. 100% safe and verified downloads." />
+  <meta name="theme-color" content="#090d16" />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth Gradient Interpolation Support */
+    @property --grade-1 {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #38bdf8;
+    }
+    @property --grade-2 {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #ec4899;
+    }
+    @property --grade-mid {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #a855f7;
+    }
+
+    :root {
+      /* Default: Cyber Pulse */
+      --grade-1: #38bdf8;
+      --grade-mid: #a855f7;
+      --grade-2: #ec4899;
+      --glow-a: rgba(37, 99, 235, 0.20);
+      --glow-b: rgba(168, 85, 247, 0.18);
+      --card-hover-border: rgba(56, 189, 248, 0.45);
+      --card-hover-shadow: rgba(56, 189, 248, 0.18);
+      --pill-text: #7dd3fc;
+      transition:
+        --grade-1 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        --grade-mid 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        --grade-2 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dynamic Color Grade Presets */
+    html[data-grade="cyber"] {
+      --grade-1: #38bdf8;
+      --grade-mid: #a855f7;
+      --grade-2: #ec4899;
+      --glow-a: rgba(37, 99, 235, 0.22);
+      --glow-b: rgba(236, 72, 153, 0.18);
+      --card-hover-border: rgba(56, 189, 248, 0.45);
+      --card-hover-shadow: rgba(56, 189, 248, 0.18);
+      --pill-text: #7dd3fc;
+    }
+
+    html[data-grade="gaming-blue"] {
+      --grade-1: #0ea5e9;
+      --grade-mid: #2563eb;
+      --grade-2: #22d3ee;
+      --glow-a: rgba(14, 165, 233, 0.26);
+      --glow-b: rgba(37, 99, 235, 0.22);
+      --card-hover-border: rgba(34, 211, 238, 0.48);
+      --card-hover-shadow: rgba(14, 165, 233, 0.22);
+      --pill-text: #38bdf8;
+    }
+
+    html[data-grade="dating-rose"] {
+      --grade-1: #c084fc;
+      --grade-mid: #ec4899;
+      --grade-2: #f43f5e;
+      --glow-a: rgba(192, 132, 252, 0.24);
+      --glow-b: rgba(244, 63, 94, 0.22);
+      --card-hover-border: rgba(236, 72, 153, 0.48);
+      --card-hover-shadow: rgba(236, 72, 153, 0.22);
+      --pill-text: #f472b6;
+    }
+
+    html[data-grade="emerald"] {
+      --grade-1: #10b981;
+      --grade-mid: #06b6d4;
+      --grade-2: #34d399;
+      --glow-a: rgba(16, 185, 129, 0.24);
+      --glow-b: rgba(6, 182, 212, 0.20);
+      --card-hover-border: rgba(16, 185, 129, 0.48);
+      --card-hover-shadow: rgba(16, 185, 129, 0.20);
+      --pill-text: #6ee7b7;
+    }
+
+    html[data-grade="sunset"] {
+      --grade-1: #f59e0b;
+      --grade-mid: #f97316;
+      --grade-2: #ec4899;
+      --glow-a: rgba(245, 158, 11, 0.22);
+      --glow-b: rgba(236, 72, 153, 0.20);
+      --card-hover-border: rgba(249, 115, 22, 0.48);
+      --card-hover-shadow: rgba(249, 115, 22, 0.20);
+      --pill-text: #fdba74;
+    }
+
+    html[data-grade="royal"] {
+      --grade-1: #818cf8;
+      --grade-mid: #8b5cf6;
+      --grade-2: #d946ef;
+      --glow-a: rgba(129, 140, 248, 0.24);
+      --glow-b: rgba(217, 70, 239, 0.20);
+      --card-hover-border: rgba(167, 139, 250, 0.48);
+      --card-hover-shadow: rgba(139, 92, 246, 0.22);
+      --pill-text: #c4b5fd;
+    }
+
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Dynamic Graded Elements */
+    .grade-text {
+      background-image: linear-gradient(120deg, var(--grade-1), var(--grade-mid), var(--grade-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .grade-bg {
+      background: linear-gradient(135deg, var(--grade-1), var(--grade-mid), var(--grade-2));
+    }
+
+    .grade-tab-active {
+      background: linear-gradient(135deg, var(--grade-1), var(--grade-2));
+      color: #ffffff;
+      box-shadow: 0 6px 20px -4px var(--card-hover-shadow);
+    }
+
+    .ambient-orb-1 {
+      background-color: var(--glow-a);
+      transition: background-color 0.7s ease, transform 0.7s ease;
+    }
+
+    .ambient-orb-2 {
+      background-color: var(--glow-b);
+      transition: background-color 0.7s ease, transform 0.7s ease;
+    }
+
+    .device-pill-text {
+      color: var(--pill-text);
+      transition: color 0.5s ease;
+    }
+
+    /* Subtle glassmorphism & dynamic hover grading */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(23, 31, 48, 0.90) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-hover-border);
+      box-shadow: 0 16px 38px -12px var(--card-hover-shadow);
+    }
+
+    /* High-converting CTA buttons */
+    .cta-gaming {
+      background: linear-gradient(135deg, #2563eb 0%, var(--grade-1) 100%);
+      box-shadow: 0 4px 18px -2px rgba(56, 189, 248, 0.42);
+    }
+    .cta-gaming:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 24px -2px rgba(56, 189, 248, 0.62);
+    }
+
+    .cta-social {
+      background: linear-gradient(135deg, var(--grade-mid) 0%, var(--grade-2) 100%);
+      box-shadow: 0 4px 18px -2px rgba(236, 72, 153, 0.40);
+    }
+    .cta-social:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 24px -2px rgba(236, 72, 153, 0.60);
+    }
+
+    /* Smooth fade-in for filtered items */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease forwards;
+    }
+
+    /* Active ring for color grade swatch */
+    .grade-swatch[aria-pressed="true"] {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-white relative overflow-x-hidden">
+
+  <!-- Dynamic Ambient Background Glows -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div id="orb-primary" class="ambient-orb-1 absolute -top-36 -left-32 w-[28rem] h-[28rem] rounded-full blur-[120px]"></div>
+    <div id="orb-secondary" class="ambient-orb-2 absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full blur-[125px]"></div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-[#090d16]/85 border-b border-slate-800/70">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg grade-bg flex items-center justify-center shadow-md transition-all duration-500">
+          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-white">
+          App<span class="grade-text">Pulse</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Dynamic Color Grading Switcher Pill -->
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 px-2.5 py-1 rounded-full" role="group" aria-label="Dynamic Color Grading">
+          <button
+            type="button"
+            data-grade-mode="auto"
+            aria-pressed="true"
+            title="Auto Color Grade (Syncs with Tab)"
+            class="grade-swatch text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-200 transition-all"
+          >
+            Auto
+          </button>
+          <button
+            type="button"
+            data-grade-mode="cyber"
+            aria-pressed="false"
+            title="Cyber Pulse Grade"
+            class="grade-swatch w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-sky-400 to-pink-500 transition-transform"
+          ></button>
+          <button
+            type="button"
+            data-grade-mode="emerald"
+            aria-pressed="false"
+            title="Emerald Matrix Grade"
+            class="grade-swatch w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-400 transition-transform"
+          ></button>
+          <button
+            type="button"
+            data-grade-mode="sunset"
+            aria-pressed="false"
+            title="Sunset Arcade Grade"
+            class="grade-swatch w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-400 to-pink-500 transition-transform"
+          ></button>
+          <button
+            type="button"
+            data-grade-mode="royal"
+            aria-pressed="false"
+            title="Midnight Violet Grade"
+            class="grade-swatch w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-indigo-400 to-fuchsia-500 transition-transform"
+          ></button>
+        </div>
+
+        <!-- Quick Telegram Channel Button -->
+        <a
+          href="https://t.me/onlineshak147"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Join Telegram @onlineshak147"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 px-2.5 py-1 rounded-full transition-colors shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span class="hidden md:inline">Telegram</span>
+        </a>
+
+        <!-- Trust Pill -->
+        <div class="hidden sm:flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full shrink-0">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          <span>Verified 2026</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-16">
+
+    <!-- 1. HEADER SECTION -->
+    <header class="text-center max-w-2xl mx-auto mb-7">
+      <!-- Dynamic Device/Region Readiness Badge -->
+      <div id="device-status-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs font-medium device-pill-text mb-4">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--grade-1);"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--grade-1);"></span>
+        </span>
+        <span id="device-status-text">Available in Your Region • Free Store Access</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
+        Discover Top Trending <span class="grade-text">Apps &amp; Games</span> of 2026
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+        Explore today’s highest-rated free mobile games, entertainment, and social apps available in your region. Instant official store downloads—zero hidden fees.
+      </p>
+    </header>
+
+    <!-- AD SLOT 1: HEADER BANNER (728x90 Desktop / 320x50 Mobile) -->
+    <section aria-label="Advertisement" class="mb-8 flex flex-col items-center">
+      <div class="w-full flex flex-col items-center">
+        <span class="text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">Sponsored</span>
+        <div class="w-[320px] min-h-[50px] md:w-[728px] md:min-h-[90px] rounded-xl bg-slate-900/70 border border-slate-800/80 flex items-center justify-center overflow-hidden">
+          <!-- =========================================================================
+               [AD SLOT 1: HEADER BANNER 728x90 (Desktop) / 320x50 (Mobile)]
+               Paste your Adsterra, AdOperator, or Advertica Banner Script below.
+               ========================================================================= -->
+          <span class="text-xs text-slate-600 font-medium px-4 text-center">Header Banner Ad Space (728×90 / 320×50)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE CATEGORY FILTER TABS -->
+    <div class="sticky top-14 z-30 bg-[#090d16]/90 backdrop-blur-md py-3 -mx-4 px-4 mb-6 border-b border-slate-800/50">
+      <div role="tablist" aria-label="App Categories" class="flex items-center justify-center gap-2 sm:gap-3 max-w-lg mx-auto bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-filter="all"
+          class="filter-tab flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 grade-tab-active"
+        >
+          All Apps <span class="opacity-80 text-[11px] ml-0.5">(8)</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="games"
+          class="filter-tab flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/70"
+        >
+          Trending Games
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="social"
+          class="filter-tab flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/70"
+        >
+          Social &amp; Dating
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. APP SHOWCASE SECTIONS -->
+
+    <!-- SECTION A: TRENDING GAMES -->
+    <section id="section-games" class="app-section mb-10 animate-fade-up" data-category="games">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">Trending Mobile Games</h2>
+            <p class="text-xs text-slate-400">Top-played multiplayer, strategy &amp; action titles</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center text-xs font-medium text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
+          Updated Today
+        </span>
+      </div>
+
+      <!-- Games Grid (4 Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Game Card 1 (Gaming or Mixed) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-400 p-0.5 shadow-lg shadow-blue-500/25">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 backdrop-blur-sm flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.9 ★ <span class="text-slate-400 font-normal">(184K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">Epic Battle Arena</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Fast-paced 5v5 multiplayer action. Unlock legendary heroes and dominate real-time global arenas.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://wwp.giriucat.com/redirect-zone/e8adf6e6"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-gaming active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Install Free Now</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Game Card 2 (Adult Game) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-sky-600 p-0.5 shadow-lg shadow-teal-500/20">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.8 ★ <span class="text-slate-400 font-normal">(96K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">Kingdom Rise: Empire</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Build your fortress, forge alliances with players worldwide, and conquer tactical territory wars.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://bagbige.htlgr.com/p/r2e2O"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-gaming active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Get App</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Game Card 3 (Gaming or Mixed) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-red-600 p-0.5 shadow-lg shadow-orange-500/20">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.7 ★ <span class="text-slate-400 font-normal">(72K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">Turbo Drift Horizon</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Console-grade street racing &amp; custom supercars. Compete in live midnight drift tournaments.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://wwp.giriucat.com/redirect-zone/e8adf6e6"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-gaming active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Install Free Now</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Game Card 4 (Adult Game) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-violet-600 via-blue-600 to-sky-400 p-0.5 shadow-lg shadow-indigo-500/20">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.9 ★ <span class="text-slate-400 font-normal">(210K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">Cyber Quest RPG</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Futuristic open-world adventure with co-op raids, custom gear, and daily event rewards.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://bagbige.htlgr.com/p/r2e2O"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-gaming active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Get App</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- AD SLOT 2: NATIVE BANNER BETWEEN GAMING AND DATING SECTIONS -->
+    <section id="native-ad-slot" aria-label="Sponsored Content" class="my-10">
+      <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-4 text-center">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[10px] uppercase tracking-widest text-slate-500">Recommended For You</span>
+          <span class="text-[10px] text-slate-600">Sponsored</span>
+        </div>
+        <!-- =========================================================================
+             [AD SLOT 2: NATIVE BANNER (Between Gaming & Social/Dating Sections)]
+             Paste your Adsterra Native Banner, AdOperator Native, or Advertica
+             Widget Container & Script directly inside this div.
+             ========================================================================= -->
+        <div class="min-h-[110px] rounded-xl border border-dashed border-slate-700/70 flex items-center justify-center p-4">
+          <span class="text-xs text-slate-500">Native Banner Ad Container (Adsterra / AdOperator / Advertica)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: SOCIAL & DATING APPS -->
+    <section id="section-social" class="app-section mb-12 animate-fade-up" data-category="social">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">Social &amp; Dating Apps</h2>
+            <p class="text-xs text-slate-400">Chat locally, meet new people &amp; stream live</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center text-xs font-medium text-pink-400 bg-pink-500/10 border border-pink-500/20 px-2.5 py-1 rounded-full">
+          Active Nearby
+        </span>
+      </div>
+
+      <!-- Social & Dating Grid (4 Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Social Card 1 (Dating) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 p-0.5 shadow-lg shadow-pink-500/25">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.8 ★ <span class="text-slate-400 font-normal">(142K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">Nearby Meet</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Chat &amp; connect locally with verified profiles near you. Instant messaging and interest matching.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://bagbige.htlgr.com/p/uqh9I"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-social active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Install Free Now</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Social Card 2 (Soft Dating) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-500 to-pink-500 p-0.5 shadow-lg shadow-purple-500/25">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.7 ★ <span class="text-slate-400 font-normal">(89K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">PulseLive Video Chat</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Meet real friends through HD live video rooms, voice lounges, and instant translated chat.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://data527.click/4cb78234170237c106de/9a4f57418b/?placementName=SAX"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-social active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Get App</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Social Card 3 (Adult Soft Dating) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-rose-500 via-pink-600 to-amber-500 p-0.5 shadow-lg shadow-rose-500/20">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.9 ★ <span class="text-slate-400 font-normal">(165K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">SparkMatch Singles</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Swipe, match &amp; date singles looking for real chemistry. Safe photo verification built in.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://auctionr.org/4/4bc5e02ff4378f839dd106cc8ade05ea"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-social active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Install Free Now</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Social Card 4 (Soft Dating) -->
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  Free Download
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  4.8 ★ <span class="text-slate-400 font-normal">(118K)</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white truncate">VibeRoom Social</h3>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                Join trending topic rooms, private group chats, and discover local hangouts effortlessly.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center gap-2 text-slate-400">
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+                Android
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/70">
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+                iOS
+              </span>
+            </div>
+
+            <a
+              href="https://data527.click/4cb78234170237c106de/9a4f57418b/?placementName=SAX"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="cta-btn cta-social active:scale-[0.97] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-all inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Get App</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 5. TRUST & VERIFICATION BADGE SECTION -->
+    <section aria-label="Security and Trust Guarantees" class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-5 sm:p-6 mb-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-center gap-3.5 text-center md:text-left flex-col sm:flex-row">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white">100% Safe &amp; Verified Links</h2>
+            <p class="text-xs text-slate-400 mt-0.5 max-w-md">
+              Every featured title redirects exclusively to official app marketplaces or verified publisher partner pages.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full md:w-auto text-center">
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl px-3 py-2">
+            <p class="text-xs font-bold text-sky-400">Official</p>
+            <p class="text-[10px] text-slate-400">Store Redirects</p>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl px-3 py-2">
+            <p class="text-xs font-bold text-emerald-400">Scanned</p>
+            <p class="text-[10px] text-slate-400">Malware-Free</p>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl px-3 py-2">
+            <p class="text-xs font-bold text-purple-400">Free</p>
+            <p class="text-[10px] text-slate-400">No Hidden Costs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL & COMMUNITY SECTION -->
+    <section aria-label="Connect With Us" class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-5 mb-10 text-center">
+      <h2 class="font-display font-bold text-sm sm:text-base text-white mb-1">Connect With Us</h2>
+      <p class="text-xs text-slate-400 mb-4">Follow <span class="text-slate-200 font-semibold">@onlineshak147</span> for daily trending apps, games &amp; updates</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="https://t.me/onlineshak147"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@onlineshak147"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-semibold transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>TikTok</span>
+        </a>
+
+        <a
+          href="https://www.pinterest.com/onlineshak147/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+          </svg>
+          <span>Pinterest</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE FOOTER -->
+    <footer class="border-t border-slate-800/80 pt-8 text-center text-xs text-slate-400 space-y-4">
+      <p class="max-w-2xl mx-auto text-slate-400 leading-relaxed">
+        <strong class="text-slate-300">Affiliate Disclosure:</strong> AppPulse is an independent app discovery hub. We may earn a commission when you download apps through our links at no extra cost to you. All trademarks and app icons belong to their respective owners.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-medium">
+        <button type="button" data-modal-open="modal-privacy" class="hover:text-sky-400 transition-colors underline underline-offset-4 decoration-slate-700">
+          Privacy Policy
+        </button>
+        <button type="button" data-modal-open="modal-terms" class="hover:text-sky-400 transition-colors underline underline-offset-4 decoration-slate-700">
+          Terms of Service
+        </button>
+        <button type="button" data-modal-open="modal-disclosure" class="hover:text-sky-400 transition-colors underline underline-offset-4 decoration-slate-700">
+          Affiliate Disclosure
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-500">
+        &copy; 2026 AppPulse Entertainment Hub. All rights reserved.
+      </p>
+    </footer>
+  </main>
+
+  <!-- COMPLIANCE MODALS -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+
+    <!-- Privacy Policy Modal -->
+    <div id="modal-privacy" class="modal-panel hidden w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="font-display font-bold text-lg text-white">Privacy Policy</h3>
+        <button type="button" data-modal-close class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300 space-y-3 max-h-[60vh] overflow-y-auto pr-1 leading-relaxed">
+        <p><strong>Effective Date:</strong> January 1, 2026</p>
+        <p>AppPulse respects your privacy. We do not collect, store, or sell personal registration data on this landing page.</p>
+        <p><strong>Cookies &amp; Advertising Partners:</strong> Third-party advertising networks (such as Adsterra, AdOperator, and Advertica) and affiliate tracking partners may use cookies or anonymous device identifiers to deliver relevant ads, measure campaign performance, and prevent fraud.</p>
+        <p>When you click an app download link, you are redirected to an external app store or partner landing page governed by that third party's privacy policy.</p>
+      </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="modal-terms" class="modal-panel hidden w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="font-display font-bold text-lg text-white">Terms of Service</h3>
+        <button type="button" data-modal-close class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300 space-y-3 max-h-[60vh] overflow-y-auto pr-1 leading-relaxed">
+        <p>By accessing AppPulse, you agree to use this discovery directory for lawful, personal entertainment purposes only.</p>
+        <p>App availability, ratings, and regional compatibility may vary depending on your device OS (Android/iOS) and geographical location. Social and dating applications listed on this site are intended strictly for users aged 18 and older.</p>
+        <p>AppPulse provides links "as is" without warranties regarding third-party app functionality or in-app purchases.</p>
+      </div>
+    </div>
+
+    <!-- Affiliate Disclosure Modal -->
+    <div id="modal-disclosure" class="modal-panel hidden w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="font-display font-bold text-lg text-white">Affiliate Disclosure</h3>
+        <button type="button" data-modal-close class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300 space-y-3 max-h-[60vh] overflow-y-auto pr-1 leading-relaxed">
+        <p>In compliance with FTC and affiliate network guidelines, please note that AppPulse participates in Cost-Per-Install (CPI) and Cost-Per-Action (CPA) partner programs.</p>
+        <p><strong>We may earn a commission when you download or install apps through our links at no extra cost to you.</strong> This compensation helps keep our curated discovery service free and ad-supported.</p>
+        <p>Star ratings and descriptions reflect editorial highlights and typical store metrics at the time of curation.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WELCOME CONFIRMATION GATE (18+ & Transparent Direct Link Notice) -->
+  <div id="welcome-gate" class="fixed inset-0 z-[60] hidden bg-[#090d16]/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-slate-700/80 p-6 text-center shadow-2xl animate-fade-up">
+
+      <!-- Dynamic Graded Icon -->
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl grade-bg flex items-center justify-center shadow-lg">
+        <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <h2 id="gate-title" class="font-display text-xl sm:text-2xl font-extrabold text-white mb-2">
+        Confirm Access to <span class="grade-text">AppPulse</span>
+      </h2>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+        Explore today’s free trending games &amp; social apps available in your region. Please confirm you are <strong>18+</strong> to continue.
+      </p>
+
+      <!-- Transparent Sponsored Link Notice (Policy-Safe) -->
+      <p class="text-[11px] text-slate-400 bg-slate-800/70 border border-slate-700/60 rounded-xl px-3 py-2 mb-5">
+        Notice: Clicking <strong>"Confirm &amp; Enter"</strong> verifies your access and may open a featured sponsored partner offer in a new tab.
+      </p>
+
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          id="confirm-enter-btn"
+          class="w-full grade-bg hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm py-3 px-5 rounded-xl transition-all shadow-lg cursor-pointer"
+        >
+          Confirm &amp; Enter Hub
+        </button>
+
+        <a
+          href="https://www.google.com"
+          rel="noopener noreferrer"
+          class="text-xs text-slate-500 hover:text-slate-300 py-1.5 transition-colors"
+        >
+          I am under 18 — Exit
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VANILLA JAVASCRIPT: Dynamic Color Grading, Tabs, Device Detection, Modals & Welcome Gate -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Lightweight Local Device Detection for CRO Trust Pill
+      const deviceTextEl = document.getElementById('device-status-text');
+      if (deviceTextEl) {
+        const ua = navigator.userAgent || '';
+        if (/android/i.test(ua)) {
+          deviceTextEl.textContent = 'Compatible with Your Android Device • Free Store Access';
+        } else if (/iPad|iPhone|iPod/.test(ua)) {
+          deviceTextEl.textContent = 'Compatible with Your iOS Device • Free Store Access';
+        }
+      }
+
+      // 2. Dynamic Color Grading Engine
+      const rootEl = document.documentElement;
+      const gradeSwatches = document.querySelectorAll('.grade-swatch');
+      let currentTab = 'all';
+      let gradeMode = 'auto';
+
+      try {
+        const savedMode = localStorage.getItem('apppulse_grade_mode');
+        if (savedMode) gradeMode = savedMode;
+      } catch (e) { /* Ignore storage restrictions */ }
+
+      const tabToGradeMap = {
+        all: 'cyber',
+        games: 'gaming-blue',
+        social: 'dating-rose',
+      };
+
+      function updateColorGrading() {
+        const targetGrade = gradeMode === 'auto'
+          ? (tabToGradeMap[currentTab] || 'cyber')
+          : gradeMode;
+
+        rootEl.setAttribute('data-grade', targetGrade);
+
+        gradeSwatches.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-grade-mode') === gradeMode;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+      }
+
+      gradeSwatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          gradeMode = btn.getAttribute('data-grade-mode') || 'auto';
+          try {
+            localStorage.setItem('apppulse_grade_mode', gradeMode);
+          } catch (e) { /* Ignore storage restrictions */ }
+          updateColorGrading();
+        });
+      });
+
+      // 3. Interactive Category Filter Tabs
+      const tabs = document.querySelectorAll('.filter-tab');
+      const sections = document.querySelectorAll('.app-section');
+      const nativeAdSlot = document.getElementById('native-ad-slot');
+
+      function setActiveTab(selectedFilter) {
+        currentTab = selectedFilter;
+
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.filter === selectedFilter;
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+
+          if (isMatch) {
+            tab.classList.add('grade-tab-active');
+            tab.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
+          } else {
+            tab.classList.remove('grade-tab-active');
+            tab.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
+          }
+        });
+
+        sections.forEach((section) => {
+          const cat = section.dataset.category;
+          const shouldShow = selectedFilter === 'all' || selectedFilter === cat;
+          section.classList.toggle('hidden', !shouldShow);
+          if (shouldShow) {
+            section.classList.remove('animate-fade-up');
+            void section.offsetWidth;
+            section.classList.add('animate-fade-up');
+          }
+        });
+
+        if (nativeAdSlot) {
+          nativeAdSlot.classList.remove('hidden');
+        }
+
+        // Sync color grading automatically when in Auto mode
+        updateColorGrading();
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setActiveTab(tab.dataset.filter);
+        });
+      });
+
+      // Initialize grade on load
+      updateColorGrading();
+
+      // 4. Compliance Modals (Privacy, Terms, Affiliate Disclosure)
+      const backdrop = document.getElementById('modal-backdrop');
+      const modalPanels = document.querySelectorAll('.modal-panel');
+      const openBtns = document.querySelectorAll('[data-modal-open]');
+      const closeBtns = document.querySelectorAll('[data-modal-close]');
+
+      function closeAllModals() {
+        backdrop.classList.add('hidden');
+        modalPanels.forEach((panel) => panel.classList.add('hidden'));
+        document.body.style.overflow = '';
+      }
+
+      openBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-modal-open');
+          const targetModal = document.getElementById(targetId);
+          if (!targetModal) return;
+
+          modalPanels.forEach((panel) => panel.classList.add('hidden'));
+          targetModal.classList.remove('hidden');
+          backdrop.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      closeBtns.forEach((btn) => btn.addEventListener('click', closeAllModals));
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+          closeAllModals();
+        }
+      });
+
+      // 5. Welcome Confirmation Gate (Impression & Direct Link)
+      const SPONSORED_DIRECT_LINK = 'https://auctionr.org/4/4bc5e02ff4378f839dd106cc8ade05ea';
+      const gateModal = document.getElementById('welcome-gate');
+      const confirmBtn = document.getElementById('confirm-enter-btn');
+
+      if (gateModal && confirmBtn) {
+        let alreadyConfirmed = false;
+        try {
+          alreadyConfirmed = sessionStorage.getItem('apppulse_gate_confirmed') === '1';
+        } catch (e) { /* Ignore storage error */ }
+
+        if (!alreadyConfirmed) {
+          gateModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+
+        confirmBtn.addEventListener('click', function () {
+          try {
+            sessionStorage.setItem('apppulse_gate_confirmed', '1');
+          } catch (e) { /* Ignore storage error */ }
+
+          if (SPONSORED_DIRECT_LINK) {
+            window.open(SPONSORED_DIRECT_LINK, '_blank', 'noopener,noreferrer');
+          }
+
+          gateModal.classList.add('hidden');
+          document.body.style.overflow = '';
+        });
+      }
+    })();
+  </script>
+
+  <!-- =========================================================================
+       [AD SLOT 3: SOCIAL BAR / POPUNDER SCRIPT]
+       ========================================================================= -->
+  <script data-cfasync="false" src="https://brijmohan.org/14/c446a61c9c314d3091c5b9524a7c98b4"></script>
+</body>
+</html>
